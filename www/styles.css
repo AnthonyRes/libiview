@@ -1,0 +1,361 @@
+/* ══════════════════════════════════════════════════════════════════════════════
+   PFNC Dashboard — Custom Styles
+   Layered on top of bslib/Flatly. Edit variables in :root to re-theme.
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+/* ── Design tokens ────────────────────────────────────────────────────────── */
+:root {
+  --pfnc-primary:    #2E4057;
+  --pfnc-secondary:  #048A81;
+  --pfnc-accent:     #E07A5F;
+  --pfnc-bg-light:   #f7f9fb;
+  --pfnc-bg-white:   #ffffff;
+  --pfnc-border:     #e0e6ed;
+  --pfnc-text-muted: #6c7a8d;
+  --pfnc-shadow-sm:  0 1px 3px rgba(0,0,0,.06), 0 1px 8px rgba(0,0,0,.04);
+  --pfnc-shadow-md:  0 2px 8px rgba(0,0,0,.08), 0 4px 20px rgba(0,0,0,.05);
+  --pfnc-radius:     8px;
+  --pfnc-radius-sm:  5px;
+  --pfnc-transition: 0.15s ease;
+}
+
+/* ── Base ─────────────────────────────────────────────────────────────────── */
+body {
+  background-color: #f0f2f5;
+  color: #2d3748;
+}
+
+/* ── Navbar ───────────────────────────────────────────────────────────────── */
+.navbar {
+  box-shadow: 0 2px 8px rgba(0,0,0,.15);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.navbar-nav .nav-link {
+  font-weight: 500;
+  font-size: 0.875rem;
+  padding-left:  14px !important;
+  padding-right: 14px !important;
+  border-radius: var(--pfnc-radius-sm);
+  transition: background-color var(--pfnc-transition),
+              color var(--pfnc-transition);
+}
+
+.navbar-nav .nav-link.active {
+  font-weight: 700;
+}
+
+/* ── Filter bar ───────────────────────────────────────────────────────────── */
+.filter-bar {
+  background:    var(--pfnc-bg-light);
+  border-bottom: 1px solid var(--pfnc-border);
+  padding:       6px 24px;
+}
+
+.filter-bar-inner {
+  display:        flex;
+  align-items:    center;
+  gap:            20px;
+  flex-wrap:      nowrap;   /* never stack — scroll sideways on narrow screens */
+  min-height:     44px;
+  overflow-x:     auto;
+}
+
+.filter-item {
+  display:     flex;
+  align-items: center;
+  gap:         8px;
+  flex:        0 0 auto;   /* don't grow or shrink — stay natural width */
+}
+
+.filter-label {
+  font-size:      11px;
+  font-weight:    700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color:          var(--pfnc-text-muted);
+  white-space:    nowrap;
+}
+
+/* Shiny input containers: override the default width:100% / display:block
+   so they sit inline inside the flex row */
+.filter-bar .form-group,
+.filter-bar .shiny-input-container {
+  margin-bottom: 0 !important;
+  width:         auto !important;
+  display:       inline-flex !important;
+  align-items:   center;
+}
+
+/* The slider still needs a fixed width; reset to block so irs renders properly */
+.filter-bar .shiny-input-container:has(.irs) {
+  display: block !important;
+  width:   auto !important;
+}
+
+.filter-bar .irs { width: 170px; }
+
+/* Inline checkboxes tighter */
+.filter-bar .checkbox-inline,
+.filter-bar .shiny-input-checkboxgroup label.checkbox-inline {
+  margin-top:    0;
+  margin-bottom: 0;
+  padding-top:   0;
+}
+
+/* N-of-N badge */
+.filter-summary { margin-left: auto; }
+
+.filter-n-badge {
+  display:      inline-flex;
+  align-items:  center;
+  gap:          6px;
+  background:   var(--pfnc-bg-white);
+  border:       1.5px solid var(--pfnc-border);
+  border-radius: 20px;
+  padding:      3px 14px;
+  font-size:    0.8rem;
+  font-weight:  600;
+  color:        var(--pfnc-primary);
+  transition:   border-color var(--pfnc-transition),
+                color var(--pfnc-transition);
+}
+
+.filter-n-badge.is-filtered {
+  border-color: var(--pfnc-secondary);
+  color:        var(--pfnc-secondary);
+  background:   rgba(4, 138, 129, 0.05);
+}
+
+.filter-n-badge .badge-dot {
+  width:         7px;
+  height:        7px;
+  border-radius: 50%;
+  background:    var(--pfnc-secondary);
+  display:       inline-block;
+}
+
+/* Badge inner layout for two-line display */
+.badge-lines {
+  display:        flex;
+  flex-direction: column;
+  align-items:    flex-end;
+  gap:            1px;
+  line-height:    1.2;
+}
+
+/* "74 with scale data" sub-line in the filter badge */
+.scored-sub {
+  font-size:   0.67rem;
+  font-weight: 500;
+  color:       var(--pfnc-text-muted);
+  white-space: nowrap;
+  display:     flex;
+  align-items: center;
+  gap:         3px;
+}
+.is-filtered .scored-sub { color: rgba(4, 138, 129, 0.75); }
+
+/* ── Coverage note (Scale Scores sidebar) ─────────────────────────────────── */
+.coverage-note {
+  display:       flex;
+  align-items:   flex-start;
+  gap:           8px;
+  background:    rgba(4, 138, 129, 0.07);
+  border:        1px solid rgba(4, 138, 129, 0.22);
+  border-radius: var(--pfnc-radius-sm);
+  padding:       8px 10px;
+  margin-bottom: 10px;
+  font-size:     0.78rem;
+  color:         #2a5c58;
+  line-height:   1.4;
+}
+
+.coverage-note .coverage-icon {
+  color:      var(--pfnc-secondary);
+  font-size:  0.85rem;
+  flex-shrink: 0;
+  margin-top:  1px;
+}
+
+.coverage-note .coverage-text { flex: 1; }
+
+.coverage-note .coverage-pct {
+  color:       var(--pfnc-text-muted);
+  font-weight: 400;
+}
+
+/* ── Cards ────────────────────────────────────────────────────────────────── */
+.card {
+  box-shadow:    var(--pfnc-shadow-sm) !important;
+  border-color:  var(--pfnc-border)   !important;
+  border-radius: var(--pfnc-radius)   !important;
+  transition:    box-shadow var(--pfnc-transition);
+  background:    var(--pfnc-bg-white);
+}
+
+.card:hover {
+  box-shadow: var(--pfnc-shadow-md) !important;
+}
+
+.card-header {
+  font-weight:      600;
+  font-size:        0.78rem;
+  letter-spacing:   0.5px;
+  text-transform:   uppercase;
+  color:            var(--pfnc-primary)  !important;
+  background-color: var(--pfnc-bg-light) !important;
+  border-bottom:    1px solid var(--pfnc-border) !important;
+  padding:          10px 16px;
+}
+
+/* ── Sidebar ──────────────────────────────────────────────────────────────── */
+.sidebar,
+[data-bs-theme] .sidebar {
+  background-color: var(--pfnc-bg-light) !important;
+  border-right:     1px solid var(--pfnc-border) !important;
+}
+
+/* Sidebar section headings (from sidebar title) */
+.sidebar-title {
+  font-weight:    700;
+  font-size:      0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color:          var(--pfnc-text-muted);
+}
+
+/* Label above every select/slider/checkbox in the sidebar */
+.sidebar .form-label,
+.sidebar label {
+  font-weight:    600;
+  font-size:      0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color:          #5a6472;
+  margin-bottom:  4px;
+}
+
+/* ── Form controls ────────────────────────────────────────────────────────── */
+.selectize-input,
+.form-control {
+  border-color:  var(--pfnc-border);
+  border-radius: var(--pfnc-radius-sm);
+  font-size:     0.875rem;
+}
+
+.selectize-input:focus-within,
+.form-control:focus {
+  border-color: var(--pfnc-secondary);
+  box-shadow:   0 0 0 0.15rem rgba(4, 138, 129, 0.2);
+  outline:      none;
+}
+
+/* ── Range sliders ────────────────────────────────────────────────────────── */
+.irs--shiny .irs-bar,
+.irs--shiny .irs-bar--single {
+  background:   var(--pfnc-secondary);
+  border-color: var(--pfnc-secondary);
+}
+
+.irs--shiny .irs-handle {
+  background:   var(--pfnc-secondary);
+  border-color: var(--pfnc-secondary);
+  box-shadow:   0 1px 4px rgba(4,138,129,.4);
+}
+
+.irs--shiny .irs-handle:hover,
+.irs--shiny .irs-handle.state_hover {
+  background: var(--pfnc-primary);
+}
+
+.irs--shiny .irs-from,
+.irs--shiny .irs-to,
+.irs--shiny .irs-single {
+  background: var(--pfnc-secondary);
+  font-size:  11px;
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────────────── */
+.btn {
+  border-radius: var(--pfnc-radius-sm);
+  font-weight:   500;
+  font-size:     0.85rem;
+  transition:    background-color var(--pfnc-transition),
+                 border-color     var(--pfnc-transition),
+                 box-shadow       var(--pfnc-transition);
+}
+
+.btn-sm { font-size: 0.8rem; }
+
+.btn-outline-primary {
+  border-color: var(--pfnc-primary);
+  color:        var(--pfnc-primary);
+}
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+  background-color: var(--pfnc-primary);
+  border-color:     var(--pfnc-primary);
+  color:            #fff;
+  box-shadow:       0 2px 8px rgba(46,64,87,.3);
+}
+
+.btn-outline-secondary:hover,
+.btn-outline-secondary:focus {
+  background-color: var(--pfnc-secondary);
+  border-color:     var(--pfnc-secondary);
+  color:            #fff;
+  box-shadow:       0 2px 8px rgba(4,138,129,.3);
+}
+
+.btn-primary {
+  background-color: var(--pfnc-primary);
+  border-color:     var(--pfnc-primary);
+}
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: #243348;
+  border-color:     #243348;
+  box-shadow:       0 2px 8px rgba(46,64,87,.35);
+}
+
+/* ── Dividers ─────────────────────────────────────────────────────────────── */
+hr {
+  border-color: var(--pfnc-border);
+  opacity:      1;
+  margin:       12px 0;
+}
+
+/* ── Spinners (shinycssloaders) ───────────────────────────────────────────── */
+.shiny-spinner-output-container { min-height: 80px; }
+.load-container .whirly-loader  { color: var(--pfnc-secondary) !important; }
+
+/* ── Shiny busy indicator ─────────────────────────────────────────────────── */
+#shiny-disconnected-overlay { display: none; }
+
+/* Thin progress bar at top while Shiny is recalculating */
+.recalculating {
+  opacity: 0.65;
+  transition: opacity 0.2s ease;
+}
+
+/* ── Plot containers ──────────────────────────────────────────────────────── */
+.shiny-plot-output img {
+  border-radius: 4px;
+}
+
+/* ── Action button icon spacing ───────────────────────────────────────────── */
+.btn .fa { margin-right: 5px; }
+
+/* ── Checkboxes & radios ──────────────────────────────────────────────────── */
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--pfnc-secondary);
+}
+
+/* ── Scrollable table containers ──────────────────────────────────────────── */
+.card-body table { width: 100%; }

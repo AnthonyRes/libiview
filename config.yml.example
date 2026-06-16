@@ -1,0 +1,47 @@
+# ══════════════════════════════════════════════════════════════════════════════
+# config.yml.example — template for running against your own data.
+#
+# 1. Copy this file to config.local.yml   (config.local.yml is gitignored)
+# 2. Edit the paths under the profile you want.
+# 3. Select the profile before launching the app:
+#        Sys.setenv(R_CONFIG_ACTIVE = "pfnc")
+#        shiny::runApp(".")
+#    (default, with no env var, is the demo profile.)
+#
+# Keep the `default:` (demo) profile in your local file — other profiles inherit
+# from it.
+#
+# `study_name` is the label shown in the app (navbar / About), e.g. the cohort
+# you are viewing. The brand stays "LibiView · <study_name>".
+# ══════════════════════════════════════════════════════════════════════════════
+
+default:
+  study_name: Demo
+  data_loader: demo
+  paths:
+    survey: inst/extdata/demo_survey.csv
+    scored: inst/extdata/demo_scored.csv
+    cnb:    inst/extdata/demo_cnb.csv
+
+# ── Full study pipeline (REDCap + scorequaltrics + CNB) ───────────────────────
+# Demographics (survey) is the only REQUIRED file. Omit `scored` inputs
+# (rubric_dir / survey items) or `cnb` and those tabs disappear automatically.
+pfnc:
+  study_name: PFNC
+  data_loader: pfnc
+  paths:
+    asd_list:    /path/to/asd_participant_list.csv
+    oracle:      /path/to/oracle_subjectdemo.csv
+    survey:      /path/to/redcap_export.csv
+    survey_dict: /path/to/redcap_data_dictionary.csv
+    rubric_dir:  /path/to/scoring_rubrics
+    go_assess:   /path/to/goassess_diagnosis.csv
+    cnb:         /path/to/cnb_zscores.csv
+
+# ── Minimal example: only a demographics file ─────────────────────────────────
+# Scale Scores, CNB, PRIME, Frequency, and Group Comparison tabs auto-hide.
+demographics_only:
+  study_name: PNC
+  data_loader: pfnc
+  paths:
+    survey: /path/to/your_demographics.csv

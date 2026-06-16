@@ -1,0 +1,40 @@
+# Credentials & local config — never commit these
+credentials.sqlite
+.Renviron
+config.local.yml
+
+# R artefacts
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+
+# Old backup files (archived pre-golem code; git handles history now)
+*.R.bak
+
+# renv (if added later)
+renv/library/
+renv/staging/
+
+# macOS
+.DS_Store
+
+# Data / outputs (all live outside the project directory)
+*.csv
+*.xlsx
+*.png
+*.pdf
+plots/
+output/
+
+# ...but DO ship the synthetic demo data so the app runs on a fresh clone
+!inst/extdata/
+!inst/extdata/*.csv
+
+# Generated analysis outputs (may derive from real data — keep out of the repo)
+tables/
+figures/
+*.docx
+
+# Generated roxygen man pages (not needed to run the app)
+/man/

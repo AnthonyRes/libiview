@@ -1,0 +1,21 @@
+# ══════════════════════════════════════════════════════════════════════════════
+# config.yml — committed, safe defaults.
+#
+# The "default" profile runs the app in DEMO mode against the synthetic data in
+# inst/extdata/, so a fresh clone works with no setup.
+#
+# To use your own data, copy config.yml.example to config.local.yml (which is
+# gitignored), fill in your paths, and select a profile at runtime:
+#
+#   Sys.setenv(R_CONFIG_ACTIVE = "pfnc")   # before shiny::runApp(".")
+#
+# get_app_config() (R/config.R) prefers config.local.yml when it exists.
+# ══════════════════════════════════════════════════════════════════════════════
+
+default:
+  study_name: Demo
+  data_loader: demo
+  paths:
+    survey: inst/extdata/demo_survey.csv
+    scored: inst/extdata/demo_scored.csv
+    cnb:    inst/extdata/demo_cnb.csv

@@ -1,0 +1,29 @@
+#!/bin/sh
+# ══════════════════════════════════════════════════════════════════════════════
+# pre-commit hook — runs testthat suite before every commit.
+# If any test fails the commit is aborted.
+#
+# Install once with:  Rscript tools/install_git_hooks.R
+# ══════════════════════════════════════════════════════════════════════════════
+
+cd "$(git rev-parse --show-toplevel)"
+
+echo "\n▶  Running tests…"
+
+Rscript --vanilla -e "
+  suppressPackageStartupMessages({
+    library(testthat)
+  })
+  result  <- test_dir('tests/testthat', reporter = 'progress', stop_on_failure = FALSE)
+  df      <- as.data.frame(result)
+  n_pass  <- sum(df\$passed,  na.rm = TRUE)
+  n_fail  <- sum(df\$failed,  na.rm = TRUE)
+  n_error <- sum(df\$error,   na.rm = TRUE)
+  n_bad   <- n_fail + n_error
+  cat(sprintf('\nResults: %d passed, %d failed, %d errors\n', n_pass, n_fail, n_error))
+  if (n_bad > 0) {
+    cat('❌  Tests failed — commit aborted.\n\n')
+    quit(status = 1)
+  }
+  cat('✅  All tests passed.\n\n')
+"

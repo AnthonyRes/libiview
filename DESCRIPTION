@@ -1,0 +1,38 @@
+Package: libiview
+Title: LibiView: A Research Cohort Data Dashboard
+Version: 0.0.1
+Authors@R:
+    person("Anthony", "Resnick", email = "resnick.anthony@gmail.com",
+           role = c("aut", "cre"))
+Description: LibiView is a reusable Shiny dashboard for exploring research
+    cohort data — demographic distributions, scale score summaries,
+    neurocognitive (CNB) profiles, and group comparisons. It runs out-of-the-box
+    on bundled synthetic demo data and adapts to whatever data you supply, from a
+    single demographics file to a full study export. The study being viewed is
+    configurable (e.g. PFNC, PNC).
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+Imports:
+    shiny (>= 1.7.0),
+    bslib,
+    tidyverse,
+    rlang,
+    purrr,
+    scales,
+    patchwork,
+    flextable,
+    officer,
+    gtsummary,
+    FSA,
+    here,
+    shinycssloaders,
+    config
+Suggests:
+    testthat (>= 3.0.0),
+    shinytest2,
+    tibble,
+    withr,
+    scorequaltrics
+Config/testthat/edition: 3
