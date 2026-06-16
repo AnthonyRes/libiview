@@ -22,6 +22,7 @@ app_server <- function(app_data) {
     # ── Module servers (registered only when their data exists) ───────────────
     servers <- list(
       demographics      = function() mod_demographics_server("demographics", app_data_r),
+      table1            = function() mod_table1_server("table1", app_data_r),
       age               = function() mod_age_server("age", app_data_r),
       scale_scores      = function() mod_scale_scores_server("scale_scores", app_data_r),
       cnb               = function() mod_cnb_server("cnb", app_data_r),

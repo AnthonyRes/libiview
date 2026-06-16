@@ -17,6 +17,7 @@ app_ui <- function(app_data) {
   # All candidate tabs, keyed by the names used in MODULE_DATA_REQS.
   tabs <- list(
     demographics      = mod_demographics_ui("demographics"),
+    table1            = mod_table1_ui("table1"),
     age               = mod_age_ui("age"),
     scale_scores      = mod_scale_scores_ui("scale_scores"),
     cnb               = mod_cnb_ui("cnb"),
