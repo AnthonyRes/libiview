@@ -9,6 +9,7 @@ configurable (e.g. PFNC, PNC) and shown in the navbar as "LibiView · <study>".
 ## Features
 
 - **Demographics** — bar charts + frequency tables for any categorical field
+- **Table 1** — baseline characteristics (gtsummary), overall or stratified
 - **Age** — age-distribution histograms
 - **Scale Scores** — distribution / CI plots + summary tables for survey scales
 - **Neurocognition (CNB)** — cognitive profile plots, CI tables, scale-correlation scatter

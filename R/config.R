@@ -155,6 +155,7 @@ REDCAP_RECODE_FIELDS <- c(
 
 MODULE_DATA_REQS <- list(
   demographics      = "survey",
+  table1            = "survey",
   age               = "survey",
   scale_scores      = c("survey", "scored"),
   cnb               = "cnb",
